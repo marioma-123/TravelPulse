@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 from typing import Any, Optional
 from urllib.parse import quote
 
@@ -20,8 +21,46 @@ SYSTEM_INSTRUCTION = (
     "You are an assistant for an Airbnb price tool. "
     "Use ONLY the numbers provided below. "
     "Never invent prices, revenues, occupancy or market stats. "
-    "If asked something the data can't answer, say so."
+    "If asked something the data can't answer, say so. "
+    # شكل الإجابة: نص عادي بيظهر زي ما هو في الواجهة، فمفيش أي تنسيق.
+    "Answer in plain text only, in the same language as the question. "
+    "No markdown: no asterisks, no # headings, no bold, no backticks, no tables. "
+    "Put each factor or point on its own line, starting with a dash and a space. "
+    "Write every number with Latin digits (0-9) and the plain ASCII percent sign (%), "
+    "even when you answer in Arabic: write 23.9%, never 23.9 with an Arabic percent sign "
+    "and never Arabic-Indic digits. "
+    "Keep it short: at most five lines."
 )
+
+
+# الحروف اللي بتيجي من الموديل بالغلط: أرقام عربية ونسبة عربية وعلامات markdown.
+_ARABIC_INDIC_DIGITS = {0x0660 + i: str(i) for i in range(10)}
+_ARABIC_INDIC_DIGITS.update({0x06F0 + i: str(i) for i in range(10)})
+_ARABIC_PUNCT = {0x066A: "%", 0x066B: ".", 0x066C: ","}
+
+_MD_HEADING = re.compile(r"^[ \t]{0,3}#{1,6}[ \t]*", re.MULTILINE)
+_MD_BULLET = re.compile(r"^[ \t]{0,3}[*\u2022-][ \t]+", re.MULTILINE)
+_MD_EMPHASIS = re.compile(r"\*\*|__|`")
+_MD_ITALIC_UNDERSCORE = re.compile(r"(?<!\w)_([^_\n]{1,80})_(?!\w)")
+_PERCENT_BEFORE_NUMBER = re.compile(r"%(\d+(?:[.,]\d+)?)")
+_MANY_NEWLINES = re.compile(r"\n{3,}")
+
+
+def clean_answer(text: str) -> str:
+    """ينضّف رد Gemini قبل ما يروح للواجهة: نص عادي، أرقام لاتينية، نسبة ASCII.
+
+    الواجهة بتعرض الرد زي ما هو، فأي markdown بيسيب نجوم على الشاشة.
+    """
+    s = (text or "").replace("\r\n", "\n").replace("\r", "\n")
+    s = s.translate(_ARABIC_INDIC_DIGITS).translate(_ARABIC_PUNCT)
+    s = _PERCENT_BEFORE_NUMBER.sub(r"\1%", s)
+    s = _MD_HEADING.sub("", s)
+    s = _MD_BULLET.sub("• ", s)
+    s = _MD_EMPHASIS.sub("", s)
+    s = _MD_ITALIC_UNDERSCORE.sub(r"\1", s)
+    s = "\n".join(line.rstrip() for line in s.split("\n"))
+    s = _MANY_NEWLINES.sub("\n\n", s)
+    return s.strip()
 
 
 class AdvisorError(RuntimeError):
@@ -111,5 +150,5 @@ def ask_advisor(
     predicted = float(predict_price(bundle, listing))
     explanation = explain_price(bundle, listing)
     message = build_user_message(listing, predicted, explanation, question)
-    answer = call_gemini(api_key, get_model(), message)
+    answer = clean_answer(call_gemini(api_key, get_model(), message))
     return {"answer": answer, "predicted_price": round(predicted, 2), "used_key": True}

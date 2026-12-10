@@ -120,7 +120,7 @@ tr:last-child td{border-bottom:0}
 
 /* chat */
 .chat{display:flex;flex-direction:column;gap:10px;max-height:420px;overflow-y:auto;padding:4px 2px;margin-bottom:12px}
-.bubble{max-width:85%;padding:10px 14px;border-radius:14px;white-space:pre-wrap;word-wrap:break-word}
+.bubble{max-width:85%;padding:10px 14px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55}
 .bubble.user{align-self:flex-end;background:var(--navy2);color:#fff;border-bottom-right-radius:4px}
 .bubble.bot{align-self:flex-start;background:var(--teal-soft);color:var(--ink);border-bottom-left-radius:4px}
 .bubble.err{align-self:flex-start;background:#fdecef;color:#8f2336}
@@ -1062,8 +1062,29 @@ $("#invest-form").addEventListener("submit", async e => {
 
 /* ---------------- advisor ---------------- */
 const chat = $("#chat");
+/* الرد بيوصل نص عادي. لو الموديل بعت markdown أو أرقام عربية، بنحوّلها هنا كمان
+   عشان الصفحة تفضل مقروءة حتى لو الـAPI القديم هو اللي رد. */
+function plainAnswer(t){
+  if (typeof t !== "string") return "";
+  let s = t.replace(/\r\n?/g, "\n");
+  s = s.replace(/[\u0660-\u0669]/g, c => String(c.charCodeAt(0) - 0x0660));
+  s = s.replace(/[\u06F0-\u06F9]/g, c => String(c.charCodeAt(0) - 0x06F0));
+  s = s.replace(/\u066A/g, "%").replace(/\u066B/g, ".").replace(/\u066C/g, ",");
+  s = s.replace(/%(\d+(?:[.,]\d+)?)/g, "$1%");
+  s = s.replace(/^[ \t]{0,3}#{1,6}[ \t]*/gm, "");
+  s = s.replace(/^[ \t]{0,3}[*\u2022-][ \t]+/gm, "• ");
+  s = s.replace(/\*\*|__|`/g, "");
+  s = s.replace(/(?<!\w)_([^_\n]{1,80})_(?!\w)/g, "$1");
+  s = s.split("\n").map(l => l.replace(/[ \t]+$/, "")).join("\n");
+  s = s.replace(/\n{3,}/g, "\n\n");
+  s = s.trim();
+  /* في سطر عربي، علامة + والنسبة % بيتقلبوا حوالين الرقم (+23.9% بتظهر %23.9+).
+     بنعزل كل رقم في مقطع LTR (U+2066 … U+2069) عشان يترسم صح. */
+  s = s.replace(/[+\-\u2212]?\d+(?:[.,]\d+)?\s?%/g, m => "\u2066" + m + "\u2069");
+  return s;
+}
 function addBubble(kind, text){
-  const b = h("div", {class:"bubble " + kind, text});
+  const b = h("div", {class:"bubble " + kind, text: kind === "bot" ? plainAnswer(text) : text});
   chat.append(b);
   chat.scrollTop = chat.scrollHeight;
   return b;
