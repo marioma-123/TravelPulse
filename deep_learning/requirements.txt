@@ -1,0 +1,12 @@
+# المكتبات اللي الـnotebook وسكربت train_mlp.py بيحتاجوها.
+# الإصدارات دي هي اللي اتشغّل عليها الكود والأرقام اللي في README.
+# ملاحظة: مفيش torch ولا أي مكتبة deep learning تقيلة، الشبكة من scikit-learn وبتشتغل على CPU.
+
+numpy==2.2.6
+pandas==2.3.3
+scikit-learn==1.7.2
+xgboost==3.2.0
+matplotlib==3.10.9
+jupyterlab>=4.0        # بس لتشغيل الـnotebook
+
+# نسخة Python اللي اتشغّل عليها: 3.10.12

@@ -1,0 +1,446 @@
+{
+ "note": "Grouped-validation MAE (price units) for each config tried. Validation = 15% of train, grouped by host_id.",
+ "n_configs": 31,
+ "rows": [
+  {
+   "hidden": [
+    512,
+    256
+   ],
+   "alpha": 0.003,
+   "lr": 0.0005,
+   "activation": "relu",
+   "batch": 512,
+   "seed": 42,
+   "best_epoch": 35,
+   "val_mae": 45.559,
+   "epochs_run": 60
+  },
+  {
+   "hidden": [
+    512,
+    256
+   ],
+   "alpha": 0.001,
+   "lr": 0.0005,
+   "activation": "relu",
+   "batch": 512,
+   "seed": 42,
+   "best_epoch": 35,
+   "val_mae": 45.565,
+   "epochs_run": 60
+  },
+  {
+   "hidden": [
+    512,
+    256
+   ],
+   "alpha": 0.01,
+   "lr": 0.0005,
+   "activation": "relu",
+   "batch": 512,
+   "seed": 42,
+   "best_epoch": 35,
+   "val_mae": 45.574,
+   "epochs_run": 60
+  },
+  {
+   "hidden": [
+    256,
+    128
+   ],
+   "alpha": 0.003,
+   "lr": 0.0005,
+   "activation": "relu",
+   "batch": 512,
+   "seed": 42,
+   "best_epoch": 69,
+   "val_mae": 45.839,
+   "epochs_run": 94
+  },
+  {
+   "hidden": [
+    256,
+    128
+   ],
+   "alpha": 0.001,
+   "lr": 0.001,
+   "activation": "relu",
+   "batch": 256,
+   "seed": 42,
+   "best_epoch": 27,
+   "val_mae": 45.944,
+   "epochs_run": 52
+  },
+  {
+   "hidden": [
+    256,
+    128
+   ],
+   "alpha": 0.001,
+   "lr": 0.0005,
+   "activation": "relu",
+   "batch": 512,
+   "seed": 42,
+   "best_epoch": 69,
+   "val_mae": 45.983,
+   "epochs_run": 94
+  },
+  {
+   "hidden": [
+    256,
+    128
+   ],
+   "alpha": 0.01,
+   "lr": 0.001,
+   "activation": "relu",
+   "batch": 256,
+   "seed": 42,
+   "best_epoch": 27,
+   "val_mae": 46.014,
+   "epochs_run": 52
+  },
+  {
+   "hidden": [
+    256,
+    128
+   ],
+   "alpha": 0.0001,
+   "lr": 0.001,
+   "activation": "relu",
+   "batch": 256,
+   "seed": 42,
+   "best_epoch": 27,
+   "val_mae": 46.069,
+   "epochs_run": 52
+  },
+  {
+   "hidden": [
+    384,
+    192
+   ],
+   "alpha": 0.001,
+   "lr": 0.0005,
+   "activation": "relu",
+   "batch": 512,
+   "seed": 42,
+   "best_epoch": 35,
+   "val_mae": 46.142,
+   "epochs_run": 60
+  },
+  {
+   "hidden": [
+    256,
+    128
+   ],
+   "alpha": 0.0001,
+   "lr": 0.003,
+   "activation": "relu",
+   "batch": 256,
+   "seed": 42,
+   "best_epoch": 17,
+   "val_mae": 46.326,
+   "epochs_run": 42
+  },
+  {
+   "hidden": [
+    256,
+    128,
+    64
+   ],
+   "alpha": 0.01,
+   "lr": 0.001,
+   "activation": "relu",
+   "batch": 256,
+   "seed": 42,
+   "best_epoch": 28,
+   "val_mae": 46.361,
+   "epochs_run": 53
+  },
+  {
+   "hidden": [
+    64,
+    32
+   ],
+   "alpha": 0.01,
+   "lr": 0.003,
+   "activation": "relu",
+   "batch": 256,
+   "seed": 42,
+   "best_epoch": 57,
+   "val_mae": 46.412,
+   "epochs_run": 82
+  },
+  {
+   "hidden": [
+    256,
+    128
+   ],
+   "alpha": 0.001,
+   "lr": 0.003,
+   "activation": "relu",
+   "batch": 256,
+   "seed": 42,
+   "best_epoch": 17,
+   "val_mae": 46.456,
+   "epochs_run": 42
+  },
+  {
+   "hidden": [
+    256,
+    128,
+    64
+   ],
+   "alpha": 0.001,
+   "lr": 0.003,
+   "activation": "relu",
+   "batch": 256,
+   "seed": 42,
+   "best_epoch": 15,
+   "val_mae": 46.513,
+   "epochs_run": 40
+  },
+  {
+   "hidden": [
+    256,
+    128,
+    64
+   ],
+   "alpha": 0.01,
+   "lr": 0.003,
+   "activation": "relu",
+   "batch": 256,
+   "seed": 42,
+   "best_epoch": 15,
+   "val_mae": 46.56,
+   "epochs_run": 40
+  },
+  {
+   "hidden": [
+    256,
+    128,
+    64
+   ],
+   "alpha": 0.0001,
+   "lr": 0.003,
+   "activation": "relu",
+   "batch": 256,
+   "seed": 42,
+   "best_epoch": 11,
+   "val_mae": 46.611,
+   "epochs_run": 36
+  },
+  {
+   "hidden": [
+    256,
+    128,
+    64
+   ],
+   "alpha": 0.0001,
+   "lr": 0.001,
+   "activation": "relu",
+   "batch": 256,
+   "seed": 42,
+   "best_epoch": 28,
+   "val_mae": 46.646,
+   "epochs_run": 53
+  },
+  {
+   "hidden": [
+    64,
+    32
+   ],
+   "alpha": 0.01,
+   "lr": 0.001,
+   "activation": "relu",
+   "batch": 256,
+   "seed": 42,
+   "best_epoch": 57,
+   "val_mae": 46.666,
+   "epochs_run": 82
+  },
+  {
+   "hidden": [
+    256,
+    128,
+    64
+   ],
+   "alpha": 0.001,
+   "lr": 0.001,
+   "activation": "relu",
+   "batch": 256,
+   "seed": 42,
+   "best_epoch": 28,
+   "val_mae": 46.682,
+   "epochs_run": 53
+  },
+  {
+   "hidden": [
+    256,
+    128
+   ],
+   "alpha": 0.01,
+   "lr": 0.003,
+   "activation": "relu",
+   "batch": 256,
+   "seed": 42,
+   "best_epoch": 10,
+   "val_mae": 46.75,
+   "epochs_run": 35
+  },
+  {
+   "hidden": [
+    64,
+    32
+   ],
+   "alpha": 0.0001,
+   "lr": 0.003,
+   "activation": "relu",
+   "batch": 256,
+   "seed": 42,
+   "best_epoch": 57,
+   "val_mae": 46.815,
+   "epochs_run": 82
+  },
+  {
+   "hidden": [
+    64,
+    32
+   ],
+   "alpha": 0.0001,
+   "lr": 0.001,
+   "activation": "relu",
+   "batch": 256,
+   "seed": 42,
+   "best_epoch": 57,
+   "val_mae": 46.84,
+   "epochs_run": 82
+  },
+  {
+   "hidden": [
+    64,
+    32
+   ],
+   "alpha": 0.001,
+   "lr": 0.001,
+   "activation": "relu",
+   "batch": 256,
+   "seed": 42,
+   "best_epoch": 57,
+   "val_mae": 46.918,
+   "epochs_run": 82
+  },
+  {
+   "hidden": [
+    64,
+    32
+   ],
+   "alpha": 0.001,
+   "lr": 0.003,
+   "activation": "relu",
+   "batch": 256,
+   "seed": 42,
+   "best_epoch": 59,
+   "val_mae": 47.03,
+   "epochs_run": 84
+  },
+  {
+   "hidden": [
+    128,
+    64
+   ],
+   "alpha": 0.0001,
+   "lr": 0.003,
+   "activation": "relu",
+   "batch": 256,
+   "seed": 42,
+   "best_epoch": 28,
+   "val_mae": 47.205,
+   "epochs_run": 53
+  },
+  {
+   "hidden": [
+    256,
+    128
+   ],
+   "alpha": 0.001,
+   "lr": 0.001,
+   "activation": "tanh",
+   "batch": 512,
+   "seed": 42,
+   "best_epoch": 45,
+   "val_mae": 47.347,
+   "epochs_run": 70
+  },
+  {
+   "hidden": [
+    128,
+    64
+   ],
+   "alpha": 0.01,
+   "lr": 0.003,
+   "activation": "relu",
+   "batch": 256,
+   "seed": 42,
+   "best_epoch": 28,
+   "val_mae": 47.377,
+   "epochs_run": 53
+  },
+  {
+   "hidden": [
+    128,
+    64
+   ],
+   "alpha": 0.01,
+   "lr": 0.001,
+   "activation": "relu",
+   "batch": 256,
+   "seed": 42,
+   "best_epoch": 30,
+   "val_mae": 47.532,
+   "epochs_run": 55
+  },
+  {
+   "hidden": [
+    128,
+    64
+   ],
+   "alpha": 0.0001,
+   "lr": 0.001,
+   "activation": "relu",
+   "batch": 256,
+   "seed": 42,
+   "best_epoch": 30,
+   "val_mae": 47.579,
+   "epochs_run": 55
+  },
+  {
+   "hidden": [
+    128,
+    64
+   ],
+   "alpha": 0.001,
+   "lr": 0.001,
+   "activation": "relu",
+   "batch": 256,
+   "seed": 42,
+   "best_epoch": 30,
+   "val_mae": 47.614,
+   "epochs_run": 55
+  },
+  {
+   "hidden": [
+    128,
+    64
+   ],
+   "alpha": 0.001,
+   "lr": 0.003,
+   "activation": "relu",
+   "batch": 256,
+   "seed": 42,
+   "best_epoch": 15,
+   "val_mae": 47.664,
+   "epochs_run": 40
+  }
+ ]
+}
